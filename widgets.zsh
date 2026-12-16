@@ -365,6 +365,18 @@ function _yt-forward-kill-word {
 }
 zle -N _yt-forward-kill-word
 
+function _yt-beginning-of-shell-argument {
+    _yt-shell-argument-bounds-at-cursor || return 0
+    CURSOR=$reply[1]
+}
+zle -N _yt-beginning-of-shell-argument
+
+function _yt-end-of-shell-argument {
+    _yt-shell-argument-bounds-at-cursor || return 0
+    CURSOR=$reply[2]
+}
+zle -N _yt-end-of-shell-argument
+
 function yt-forward-shell-argument {
     local original_cursor=$CURSOR
 

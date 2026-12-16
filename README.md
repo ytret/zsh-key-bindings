@@ -1,3 +1,5 @@
+* `CTRL-ALT-A` – move to the beginning of the current shell argument
+* `CTRL-ALT-E` – move to the end of the current shell argument
 * `CTRL-ALT-F` – move cursor to next argument
 * `CTRL-ALT-B` – move cursor to previous argument
 * `CTRl-ALT-W` – delete from cursor to argument start

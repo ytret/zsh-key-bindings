@@ -120,6 +120,23 @@ tokens 'echo ${unfinished' echo '${unfinished'
 tokens 'echo $((1+' echo '$((1+'
 tokens 'ls *(N' ls '*(N'
 
+function argument_edges {
+    BUFFER=$1
+    CURSOR=$2
+    _yt-beginning-of-shell-argument
+    eq $CURSOR $3 "argument start at $2 in $BUFFER"
+    CURSOR=$2
+    _yt-end-of-shell-argument
+    eq $CURSOR $4 "argument end at $2 in $BUFFER"
+}
+argument_edges '' 0 0 0
+argument_edges 'echo  next' 5 5 5
+argument_edges 'echo  next' 10 6 10
+argument_edges 'echo>out' 5 5 8
+for position in 5 8 10; do
+    argument_edges 'echo "a b" next' $position 5 10
+done
+
 # Exercise consumers, including kill-ring contents and suffix preservation.
 for argument in '*(.N)' '<1-10>' '=(cat /tmp/a)' '$(case x in x) echo ok;; esac)' "\"\${x:-don't}\""; do
     BUFFER="echo $argument next"; CURSOR=5

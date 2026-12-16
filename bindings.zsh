@@ -8,6 +8,8 @@ bindkey '^[l' _yt-list-directory
 bindkey '^[b' _yt-backward-word
 bindkey '^[f' _yt-forward-word
 bindkey '^[d' _yt-forward-kill-word
+bindkey '^[^A' _yt-beginning-of-shell-argument
+bindkey '^[^E' _yt-end-of-shell-argument
 bindkey '^[^F' yt-forward-shell-argument
 bindkey '^[^B' _yt-backward-shell-argument
 bindkey '^[^W' _yt-backward-kill-shell-argument
@@ -16,6 +18,8 @@ bindkey '^[^D' _yt-kill-shell-argument
 # CSI-u equivalents for Ctrl-Alt keys when extended keyboard reporting is
 # enabled (for example, tmux with extended-keys-format csi-u).
 # Modifier 7 = 1 + Alt (2) + Ctrl (4); retain the legacy bindings above.
+bindkey '^[[97;7u' _yt-beginning-of-shell-argument
+bindkey '^[[101;7u' _yt-end-of-shell-argument
 bindkey '^[[102;7u' yt-forward-shell-argument
 bindkey '^[[98;7u' _yt-backward-shell-argument
 bindkey '^[[119;7u' _yt-backward-kill-shell-argument

@@ -49,6 +49,20 @@ function _yt-parse-shell-arguments {
     _yt_arg_cached_buffer=$BUFFER
 }
 
+function _yt-shell-argument-bounds-at-cursor {
+    local index
+    _yt-parse-shell-arguments
+
+    # Include both edges. At a shared edge prefer the token under the cursor.
+    for (( index = $#_yt_arg_starts; index >= 1; index-- )); do
+        (( _yt_arg_starts[index] <= CURSOR )) || continue
+        (( CURSOR <= _yt_arg_ends[index] )) || return 1
+        reply=($_yt_arg_starts[index] $_yt_arg_ends[index])
+        return 0
+    done
+    return 1
+}
+
 function _yt-shell-argument-bounds-left-of-cursor {
     local position=$CURSOR
     local index
