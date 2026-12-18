@@ -4,6 +4,9 @@
 bindkey -s '^[[Z' '^I'
 bindkey -s '^[[9;2u' '^I'
 
+# Submit the command on Shift-Enter in Herdr.
+bindkey '^[[27;2;13~' accept-line
+
 bindkey '^[l' _yt-list-directory
 bindkey '^[b' _yt-backward-word
 bindkey '^[f' _yt-forward-word
